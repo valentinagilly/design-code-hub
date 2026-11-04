@@ -30,21 +30,47 @@ projectDots.forEach((dot, index) => {
     });
 });
 
+const hero = document.querySelector(".hero");
+let touchX = 0;
+let touchY = 0;
+
+hero.addEventListener("touchstart", (event) => {
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+}, { passive: true });
+
+hero.addEventListener("touchend", (event) => {
+    const dx = event.changedTouches[0].clientX - touchX;
+    const dy = event.changedTouches[0].clientY - touchY;
+
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return; // a tap or a vertical scroll
+
+    clearInterval(projectInterval);
+    showProject((currentProject + (dx < 0 ? 1 : -1) + projects.length) % projects.length);
+    projectInterval = setInterval(nextProject, 4000);
+}, { passive: true });
+
 const homeContainer = document.querySelector(".home-container");
+const isMobileScroll = window.matchMedia("(max-width: 767px)");
 
 let currentScroll = 0;
 let targetScroll = 0;
 
 function setPageHeight() {
-    document.body.style.height = `${homeContainer.scrollHeight}px`;
+    // Mobile scrolls natively, so the page keeps its own height.
+    document.body.style.height = isMobileScroll.matches ? "" : `${homeContainer.scrollHeight}px`;
 }
 
 function smoothScroll() {
     targetScroll = window.scrollY;
 
-    currentScroll += (targetScroll - currentScroll) * 0.16;
-
-    homeContainer.style.transform = `translateY(${-currentScroll}px)`;
+    if (isMobileScroll.matches) {
+        currentScroll = targetScroll;
+        homeContainer.style.transform = "";
+    } else {
+        currentScroll += (targetScroll - currentScroll) * 0.16;
+        homeContainer.style.transform = `translateY(${-currentScroll}px)`;
+    }
 
     requestAnimationFrame(smoothScroll);
 }
@@ -141,8 +167,9 @@ function animateFooterStack() {
 
     requestAnimationFrame(animateFooterStack);
 }
-
 footer.addEventListener("pointermove", (event) => {
+    if (isMobileScroll.matches) return; // mobile loops on its own
+
     const bounds = footer.getBoundingClientRect();
 
     const pointerX = event.clientX - bounds.left;
@@ -168,6 +195,8 @@ footer.addEventListener("pointermove", (event) => {
 });
 
 footer.addEventListener("pointerleave", () => {
+    if (isMobileScroll.matches) return; // mobile loops on its own
+
     footerActive = false;
 
     footerImages.forEach((image) => {
@@ -176,3 +205,68 @@ footer.addEventListener("pointerleave", () => {
 });
 
 animateFooterStack();
+
+// Mobile: no hover, so the footer images loop on their own in one spot
+if (isMobileScroll.matches) {
+    let footerLoop = null;
+
+    const startFooterLoop = () => {
+        if (footerLoop) return;
+
+        footerActive = true;
+        targetX = currentX = 50; // centre of the stage
+        targetY = currentY = 50;
+
+        footerLoop = setInterval(() => {
+            footerImageIndex = (footerImageIndex + 1) % footerImages.length;
+        }, 180); // time between images
+    };
+
+    const stopFooterLoop = () => {
+        clearInterval(footerLoop);
+        footerLoop = null;
+        footerActive = false;
+        footerImages.forEach((image) => image.classList.remove("is-visible"));
+    };
+
+    new IntersectionObserver((entries) => {
+        entries[0].isIntersecting ? startFooterLoop() : stopFooterLoop();
+    }, { threshold: 0.2 }).observe(footer);
+}
+
+// Mobile only (≤767px): work accordion, and videos autoplay while on screen.
+if (window.matchMedia("(max-width: 767px)").matches) {
+    const workItems = document.querySelectorAll(".work-item");
+    if (workItems[0]) workItems[0].classList.add("is-open");
+
+    workItems.forEach((item) => {
+        const link = item.querySelector(".work-item-link");
+        if (!link) return;
+
+        link.addEventListener("click", (event) => {
+            // Open preview (image + summary) → go to the project
+            if (item.classList.contains("is-open") && event.target.closest(".work-preview")) return;
+
+            // Title or subtitle → open / close the item
+            event.preventDefault();
+            const opening = !item.classList.contains("is-open");
+            workItems.forEach((other) => other.classList.toggle("is-open", opening && other === item));
+            if (opening) setTimeout(() => item.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+        });
+        
+    });
+
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) video.play().catch(() => {});
+            else video.pause();
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll("video").forEach((video) => {
+        video.muted = true;
+        video.playsInline = true;
+        videoObserver.observe(video);
+    });
+}
