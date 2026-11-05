@@ -292,6 +292,10 @@ body {
     color: #fff;
 }
 
+.tn8-hero-video {
+    background: #000 url("../../assets/intro/tn8-logo-motion.svg") center / min(60%, 420px) auto no-repeat;
+}
+
 @media (max-width: 767px) {
 
     .project-container {

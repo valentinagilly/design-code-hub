@@ -789,6 +789,14 @@ padding: 24px 20px;
     display: none;
 }
 
+.tn8-preview-video {
+    background: #000 url("assets/intro/tn8-logo-motion.svg") center / min(60%, 300px) auto no-repeat;
+}
+
+.tn8-hero-video {
+    background: #000 url("assets/intro/tn8-logo-motion.svg") center / min(60%, 420px) auto no-repeat;
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 767px) {
