@@ -266,20 +266,11 @@ if (window.matchMedia("(max-width: 767px)").matches) {
             // Open preview (image + summary) → go to the project
             if (item.classList.contains("is-open") && event.target.closest(".work-preview")) return;
 
-            // Title or subtitle → open / close, keeping the tapped title where it is on screen
+            // Title or subtitle → open / close the item
             event.preventDefault();
             const opening = !item.classList.contains("is-open");
-            const before = item.getBoundingClientRect().top;
-
             workItems.forEach((other) => other.classList.toggle("is-open", opening && other === item));
-
-            const start = performance.now();
-            const hold = (now) => {
-                const drift = item.getBoundingClientRect().top - before;
-                if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
-                if (now - start < 560) requestAnimationFrame(hold);
-            };
-            requestAnimationFrame(hold);
+            if (opening) setTimeout(() => item.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
         });
     });
 
