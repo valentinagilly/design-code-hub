@@ -328,8 +328,9 @@ p {
     }
 
     .exponent-demo {
-        padding: 96px 16px 0;
+        padding: 96px 16px 96;
         gap: 0;
+        overflow: hidden;
     }
 
     .exponent-demo-copy {
@@ -345,11 +346,12 @@ p {
     }
 
     .exponent-onboarding-demo {
-        width: auto;
+        width: 155vw;
         max-width: none;
-        height: 70svh;
-        margin: 0 -16px;
-        align-self: stretch;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0;
+        align-self: center;
     }
 
     .project-navigation {
