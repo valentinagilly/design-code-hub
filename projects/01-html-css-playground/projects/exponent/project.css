@@ -509,9 +509,9 @@ body {
     }
 
     .exponent-demo {
-        min-height: auto;
-        padding: 96px 16px 0;
-        gap: 0px;
+        padding: 64px 16px 64px;
+        gap: 0;
+        overflow: hidden;
     }
 
     .exponent-demo-copy {
@@ -541,11 +541,12 @@ body {
     }
 
     .exponent-onboarding-demo {
-        align-self: stretch;
-        width: auto;
+        width: 155vw;
         max-width: none;
-        height: 70svh;
-        margin: 0 -16px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0;
+        align-self: center;
     }
 
     .project-navigation {
