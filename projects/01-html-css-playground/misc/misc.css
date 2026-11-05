@@ -147,15 +147,6 @@ p {
     pointer-events: none;
 }
 
-.footer-signature {
-    position: absolute;
-    left: 24px;
-    bottom: 24px;
-
-    z-index: 20;
-    pointer-events: none;
-}
-
 .footer-signature img {
     width: clamp(600px, 68vw, 1100px);
     height: auto;
@@ -203,24 +194,218 @@ p {
 .exponent-demo-copy {
     width: 500px;
     max-width: 100%;
-    margin-bottom: 20px;
-    text-align: center;
+    margin-bottom: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    text-align: left;
 }
 
-.exponent-demo-copy p {
+.exponent-demo-copy p.p-bold {
     margin: 0;
-    line-height: 1;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 
-.exponent-demo-copy p + p {
-    margin-top: 6px;
+.exponent-demo-copy .demo-instruction {
+    margin-top: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
 }
 
 .exponent-demo-copy .see-project {
-    display: block;
-    margin-top: 4px;
+    display: inline-block;
+    margin-top: 12px;
     font-size: 14px;
     font-weight: 600;
     color: inherit;
     text-decoration: none;
+}
+
+.footer-image-stage {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.nav-menu {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    .nav {
+        height: 42px;
+        padding: 0 16px;
+    }
+
+    .nav-logo,
+    .nav-menu {
+        position: relative;
+        z-index: 2;
+    }
+
+    .nav-menu {
+        display: block;
+        padding: 0;
+        background: none;
+        border: 0;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        color: #000;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        background: #000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 300ms ease, visibility 0s linear 300ms;
+    }
+
+    .nav-links a {
+        padding: 8px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 999px;
+        color: #fff;
+        font-size: 15px;
+        transform: translateY(8px);
+        transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav.is-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 300ms ease;
+    }
+
+    .nav.is-open .nav-links a {
+        transform: none;
+    }
+
+    .nav.is-open .nav-logo,
+    .nav.is-open .nav-menu {
+        z-index: 1001;
+    }
+
+    .nav.is-open .nav-menu {
+        color: #fff;
+    }
+
+    .nav.is-open .nav-logo img {
+        filter: invert(1);
+    }
+
+    .misc-intro {
+        padding: 24px 16px;
+    }
+
+    .crib {
+        min-height: auto;
+        padding: 48px 16px 96px;
+    }
+
+    .crib-viewer {
+        max-width: 350px;
+        height: 350px;
+    }
+
+    .exponent-demo {
+        padding: 96px 16px 0;
+    }
+
+    .exponent-demo-copy {
+        width: auto;
+        max-width: none;
+        margin: 0 -16px 24px;
+        padding: 24px 16px 0;
+        align-self: stretch;
+    }
+
+    .exponent-demo-copy p.p-bold {
+        font-size: 22px;
+    }
+
+    .exponent-onboarding-demo {
+        width: auto;
+        max-width: none;
+        height: 80svh;
+        margin: 0 -16px;
+        align-self: stretch;
+    }
+
+    .project-navigation {
+        padding: 48px 16px;
+    }
+
+    .project-footer {
+        min-height: 100svh;
+        padding: 16px;
+    }
+
+    .footer-links {
+        top: 16px;
+        right: 16px;
+        gap: 12px;
+    }
+
+    .footer-links a {
+        font-size: 9px;
+    }
+
+    .footer-signature {
+        top: 88px;
+        bottom: auto;
+        left: 16px;
+        right: 16px;
+    }
+
+    .footer-signature img {
+        width: 100%;
+        max-width: none;
+        height: auto;
+    }
+
+    .footer-image-stage {
+        top: 28%;
+    }
+
+    .footer-project-image {
+        width: 72vw;
+        height: auto;
+        object-fit: cover;
+        transition: opacity 120ms linear;
+    }
+
+    .footer-project-image:nth-child(3n + 1) {
+        width: 86vw;
+        aspect-ratio: 4 / 3;
+    }
+
+    .footer-project-image:nth-child(3n + 2) {
+        width: 62vw;
+        aspect-ratio: 3 / 4;
+    }
+
+    .footer-project-image:nth-child(3n + 3) {
+        width: 74vw;
+        aspect-ratio: 1 / 1;
+    }
 }

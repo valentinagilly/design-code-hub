@@ -139,6 +139,25 @@ function updateFooterStack() {
     }
 }
 
+// Mobile menu: full-screen black overlay
+const nav = document.querySelector(".nav");
+const navMenu = document.querySelector(".nav-menu");
+
+if (navMenu) {
+    const setMenu = (open) => {
+        nav.classList.toggle("is-open", open);
+        navMenu.textContent = open ? "close" : "menu";
+        navMenu.setAttribute("aria-expanded", open);
+        document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    navMenu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+
+    nav.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+    });
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", (event) => {
         const targetId = link.getAttribute("href");
@@ -219,7 +238,7 @@ if (isMobileScroll.matches) {
 
         footerLoop = setInterval(() => {
             footerImageIndex = (footerImageIndex + 1) % footerImages.length;
-        }, 180); // time between images
+        }, 250); // time between images
     };
 
     const stopFooterLoop = () => {
@@ -253,7 +272,7 @@ if (window.matchMedia("(max-width: 767px)").matches) {
             workItems.forEach((other) => other.classList.toggle("is-open", opening && other === item));
             if (opening) setTimeout(() => item.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
         });
-        
+
     });
 
     const videoObserver = new IntersectionObserver((entries) => {

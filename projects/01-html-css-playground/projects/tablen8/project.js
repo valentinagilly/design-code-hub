@@ -1,18 +1,24 @@
 const projectContainer = document.querySelector(".project-container");
+const isMobile = window.matchMedia("(max-width: 767px)");
 
 let currentScroll = 0;
 let targetScroll = 0;
 
 function setPageHeight() {
-    document.body.style.height = `${projectContainer.scrollHeight}px`;
+    // Mobile scrolls natively, so the page keeps its own height.
+    document.body.style.height = isMobile.matches ? "" : `${projectContainer.scrollHeight}px`;
 }
 
 function smoothScroll() {
     targetScroll = window.scrollY;
 
-    currentScroll += (targetScroll - currentScroll) * 0.065;
-
-    projectContainer.style.transform = `translateY(${-currentScroll}px)`;
+    if (isMobile.matches) {
+        currentScroll = targetScroll;
+        projectContainer.style.transform = "";
+    } else {
+        currentScroll += (targetScroll - currentScroll) * 0.065;
+        projectContainer.style.transform = `translateY(${-currentScroll}px)`;
+    }
 
     requestAnimationFrame(smoothScroll);
 }
@@ -28,6 +34,25 @@ const resizeObserver = new ResizeObserver(() => {
 });
 
 resizeObserver.observe(projectContainer);
+
+// Mobile menu: full-screen black overlay
+const nav = document.querySelector(".nav");
+const navMenu = document.querySelector(".nav-menu");
+
+if (navMenu) {
+    const setMenu = (open) => {
+        nav.classList.toggle("is-open", open);
+        navMenu.textContent = open ? "close" : "menu";
+        navMenu.setAttribute("aria-expanded", open);
+        document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    navMenu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+
+    nav.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+    });
+}
 
 const footer = document.querySelector(".project-footer");
 
@@ -52,7 +77,6 @@ const stackPositions = [
 ];
 
 function updateFooterStack() {
-
     if (!footerActive) {
         return;
     }
@@ -63,7 +87,6 @@ function updateFooterStack() {
     });
 
     for (let layer = 0; layer < stackPositions.length; layer++) {
-
         const imageIndex =
             (footerImageIndex - layer + footerImages.length) %
             footerImages.length;
@@ -81,13 +104,11 @@ function updateFooterStack() {
         `;
 
         image.style.zIndex = stackPositions.length - layer;
-
         image.classList.add("is-visible");
     }
 }
 
 function animateFooterStack() {
-
     currentX += (targetX - currentX) * 0.22;
     currentY += (targetY - currentY) * 0.22;
 
@@ -97,6 +118,7 @@ function animateFooterStack() {
 }
 
 footer.addEventListener("pointermove", (event) => {
+    if (isMobile.matches) return; // mobile loops on its own
 
     const bounds = footer.getBoundingClientRect();
 
@@ -115,7 +137,6 @@ footer.addEventListener("pointermove", (event) => {
     const now = Date.now();
 
     if (now - lastImageTime > 150) {
-
         footerImageIndex =
             (footerImageIndex + 1) % footerImages.length;
 
@@ -124,6 +145,8 @@ footer.addEventListener("pointermove", (event) => {
 });
 
 footer.addEventListener("pointerleave", () => {
+    if (isMobile.matches) return; // mobile loops on its own
+
     footerActive = false;
 
     footerImages.forEach((image) => {
@@ -132,3 +155,31 @@ footer.addEventListener("pointerleave", () => {
 });
 
 animateFooterStack();
+
+// Mobile: no hover, so the footer images loop on their own in one spot
+if (isMobile.matches) {
+    let footerLoop = null;
+
+    const startFooterLoop = () => {
+        if (footerLoop) return;
+
+        footerActive = true;
+        targetX = currentX = 50; // centre of the stage
+        targetY = currentY = 50;
+
+        footerLoop = setInterval(() => {
+            footerImageIndex = (footerImageIndex + 1) % footerImages.length;
+        }, 250); // time between images
+    };
+
+    const stopFooterLoop = () => {
+        clearInterval(footerLoop);
+        footerLoop = null;
+        footerActive = false;
+        footerImages.forEach((image) => image.classList.remove("is-visible"));
+    };
+
+    new IntersectionObserver((entries) => {
+        entries[0].isIntersecting ? startFooterLoop() : stopFooterLoop();
+    }, { threshold: 0.2 }).observe(footer);
+}

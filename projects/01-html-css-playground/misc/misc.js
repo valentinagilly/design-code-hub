@@ -1,40 +1,31 @@
-const projects = document.querySelectorAll(".project");
-const projectDots = document.querySelectorAll(".project-dot");
-
-let currentProject = 0;
-
-function showProject(index) {
-    projects[currentProject].classList.remove("active");
-    projectDots[currentProject].classList.remove("active");
-
-    currentProject = index;
-
-    projects[currentProject].classList.add("active");
-    projectDots[currentProject].classList.add("active");
-}
-
-function nextProject() {
-    const nextIndex = (currentProject + 1) % projects.length;
-    showProject(nextIndex);
-}
-
-let projectInterval = setInterval(nextProject, 4000);
-
-projectDots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-        clearInterval(projectInterval);
-
-        showProject(index);
-
-        projectInterval = setInterval(nextProject, 4000);
-    });
-});
-
+// Crib
 const cribViewer = document.querySelector(".crib-viewer");
 if (cribViewer) {
     const crib = mountCribRoom(cribViewer);
 }
 
+const isMobile = window.matchMedia("(max-width: 767px)");
+
+// Mobile menu: full-screen black overlay
+const nav = document.querySelector(".nav");
+const navMenu = document.querySelector(".nav-menu");
+
+if (navMenu) {
+    const setMenu = (open) => {
+        nav.classList.toggle("is-open", open);
+        navMenu.textContent = open ? "close" : "menu";
+        navMenu.setAttribute("aria-expanded", open);
+        document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    navMenu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+
+    nav.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+    });
+}
+
+// Footer image stack
 const footer = document.querySelector(".project-footer");
 
 const footerImages = Array.from(
@@ -99,6 +90,8 @@ function animateFooterStack() {
 }
 
 footer.addEventListener("pointermove", (event) => {
+    if (isMobile.matches) return; // mobile loops on its own
+
     const bounds = footer.getBoundingClientRect();
 
     const pointerX = event.clientX - bounds.left;
@@ -124,6 +117,8 @@ footer.addEventListener("pointermove", (event) => {
 });
 
 footer.addEventListener("pointerleave", () => {
+    if (isMobile.matches) return; // mobile loops on its own
+
     footerActive = false;
 
     footerImages.forEach((image) => {
@@ -132,3 +127,31 @@ footer.addEventListener("pointerleave", () => {
 });
 
 animateFooterStack();
+
+// Mobile: no hover, so the footer images loop on their own in one spot
+if (isMobile.matches) {
+    let footerLoop = null;
+
+    const startFooterLoop = () => {
+        if (footerLoop) return;
+
+        footerActive = true;
+        targetX = currentX = 50;
+        targetY = currentY = 50;
+
+        footerLoop = setInterval(() => {
+            footerImageIndex = (footerImageIndex + 1) % footerImages.length;
+        }, 250);
+    };
+
+    const stopFooterLoop = () => {
+        clearInterval(footerLoop);
+        footerLoop = null;
+        footerActive = false;
+        footerImages.forEach((image) => image.classList.remove("is-visible"));
+    };
+
+    new IntersectionObserver((entries) => {
+        entries[0].isIntersecting ? startFooterLoop() : stopFooterLoop();
+    }, { threshold: 0.2 }).observe(footer);
+}

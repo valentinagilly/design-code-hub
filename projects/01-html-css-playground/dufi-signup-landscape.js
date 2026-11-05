@@ -8,6 +8,7 @@
 // The photo covers the host like an <img> with object-fit: cover; the 1280×800 canvas
 // (phone in the centre, ≈ 59% of the height) scales to fit inside it, centred —
 // give the host any width and height (e.g. 100% × 800px). Wide hosts show more photo.
+// On a portrait host (taller than wide) the phone is scaled to 60% of the host height instead.
 // The only addition outside the container is the Google Fonts stylesheet for Inter.
 // To mount into another element yourself: mountDufiSignupLandscape(element).
 //
@@ -47,7 +48,9 @@
 
     // Fit the 1280×800 canvas inside the host, centred: the photo behind covers the host on
     // its own, so a wide host shows more photo and the phone keeps its size vs. the height.
-    const cover = () => stage.style.setProperty('--cover-scale', Math.min(viewer.clientWidth / 1280, viewer.clientHeight / 800));
+    // Portrait hosts (phones): fitting the wide canvas would shrink the phone to a sliver, so
+    // scale it instead to 60% of the host height (the 469px phone → 0.6 × height).
+    const cover = () => stage.style.setProperty('--cover-scale', (viewer.clientWidth < viewer.clientHeight ? 0.6 * viewer.clientHeight / 469 : Math.min(viewer.clientWidth / 1280, viewer.clientHeight / 800)));
     new ResizeObserver(cover).observe(viewer);
     cover();
 
