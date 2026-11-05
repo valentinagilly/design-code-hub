@@ -351,10 +351,10 @@ body {
     }
 
     .nav {
-        height: 42px;
-        padding: 0 16px;
+        height: calc(42px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 16px 0;
     }
-
+    
     .nav-logo,
     .nav-menu {
         position: relative;

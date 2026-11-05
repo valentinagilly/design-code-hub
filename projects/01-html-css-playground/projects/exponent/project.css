@@ -282,73 +282,48 @@ body {
     line-height: 1;
 }
 
-.exponent-onboarding {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.exponent-onboarding-viewer {
-    width: 620px;
-    max-width: 100%;
-    display: block;
-}
 
 .exponent-demo {
     width: 100%;
-    min-height: 100vh;
-    padding: 120px 24px;
+    padding: 120px 24px 120px;
     box-sizing: border-box;
 
-    display: grid;
-    grid-template-columns: 400px 600px;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(64px, 10vh, 120px);
 }
 
 .exponent-demo-copy {
-    width: 100%;
-    max-width: 400px;
-    margin: 0;
+    margin: 0 -24px;
+    padding: 24px 24px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
     text-align: left;
 }
 
-.exponent-demo-copy p {
+.exponent-demo-copy p.p-bold {
+    max-width: 75%;
     margin: 0;
-    line-height: 1.25;
-}
-
-.exponent-demo-copy p + p {
-    margin-top: 8px;
-}
-
-.exponent-onboarding-demo {
-    width: 600px;
-    max-width: 100%;
-    display: block;
+    font-size: clamp(27px, 2.8vw, 44px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
 }
 
 .exponent-demo-copy .demo-instruction {
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    opacity: 0.5;
 }
 
-.exponent-onboarding-split .exponent-onboarding-block {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.exponent-onboarding-split .exponent-onboarding-viewer {
-    width: 100%;
-    height: 100%;
-}
-
-.exponent-onboarding-split .gallery-item:first-child img {
-    width: 88%;
-    margin: 0 auto;
+.exponent-onboarding-demo {
+    align-self: center;
+    width: 600px;
+    max-width: 100%;
     display: block;
 }
 
@@ -370,8 +345,8 @@ body {
     }
 
     .nav {
-        height: 42px;
-        padding: 0 16px;
+        height: calc(42px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 16px 0;
     }
 
     .nav-logo,
@@ -529,8 +504,7 @@ body {
     .exponent-demo {
         min-height: auto;
         padding: 96px 16px 0;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
+        gap: 0px;
     }
 
     .exponent-demo-copy {
@@ -540,8 +514,9 @@ body {
         padding: 24px 16px 0;
         border-top: 1px solid rgba(0, 0, 0, 0.1);
     }
-    
+
     .exponent-demo-copy p.p-bold {
+        max-width: none;
         font-size: 22px;
         font-weight: 500;
         line-height: 1.15;
@@ -559,14 +534,31 @@ body {
     }
 
     .exponent-onboarding-demo {
+        align-self: stretch;
         width: auto;
-        height: 80svh;
+        max-width: none;
+        height: 70svh;
         margin: 0 -16px;
-        background: #f4f4f4;
     }
 
     .project-navigation {
         padding: 48px 16px;
+    }
+
+    .exponent-onboarding-split {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .exponent-onboarding-split .gallery-item:first-child img {
+        width: 100%;
+    }
+
+    .exponent-onboarding-split .exponent-onboarding-viewer {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-width: none;
     }
 
 }
