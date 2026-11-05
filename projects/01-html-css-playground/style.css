@@ -190,6 +190,12 @@ padding: 24px 20px;
     font-size: 15px;
 }
 
+.exponent-card-flow-concrete {
+    width: calc(50% - 5px);
+    height: 80vh;
+    background: url("assets/intro/concrete-poster.jpg") center / cover no-repeat;
+}
+
 .intro {
     min-height: 100vh;
     padding: 96px 16px 48px;

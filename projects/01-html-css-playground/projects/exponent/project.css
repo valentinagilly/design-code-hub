@@ -39,6 +39,12 @@ body {
     height: 100%;
 }
 
+.exponent-card-flow-concrete {
+    width: calc(50% - 5px);
+    height: 80vh;
+    background: url("assets/intro/concrete-poster.jpg") center / cover no-repeat;
+}
+
 .project-intro {
     width: 100%;
     min-height: 100vh;
