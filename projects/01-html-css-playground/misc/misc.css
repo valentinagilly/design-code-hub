@@ -103,6 +103,7 @@ p {
     box-sizing: border-box;
     overflow: hidden;
     background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .project-footer *,

@@ -25,7 +25,27 @@
         </div>
         <button class="nav-menu" type="button" aria-expanded="false">menu</button>
     </nav>
-    
+
+    <script>
+        (() => {
+            const nav = document.querySelector(".nav");
+            const navMenu = document.querySelector(".nav-menu");
+            if (!navMenu) return;
+
+            const setMenu = (open) => {
+                nav.classList.toggle("is-open", open);
+                navMenu.textContent = open ? "close" : "menu";
+                navMenu.setAttribute("aria-expanded", open);
+                document.body.style.overflow = open ? "hidden" : "";
+            };
+
+            navMenu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+            nav.querySelectorAll(".nav-links a").forEach((link) => {
+                link.addEventListener("click", () => setMenu(false));
+            });
+        })();
+    </script>
+
     <main>  
 
     <section class="hero">
@@ -342,8 +362,8 @@
 <footer class="project-footer">
 
     <div class="footer-links">
-        <a href="../../index.html#work">work</a>
-        <a href="../../index.html#about">about</a>
+        <a href="#work">work</a>
+        <a href="#about">about</a>
         <a href="mailto:valentinamgilly@gmail.com">valentinamgilly@gmail.com</a>
         <a href="https://www.linkedin.com/in/valentinagilly/">linkedin</a>
     </div>
@@ -378,7 +398,6 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="crib-room.js"></script>
 <script src="exponent-onboarding.js"></script>
-<script src="exponent-card-flow-concrete.js"></script>
 <script src="exponent-card-flow-float.js"></script>
 <script src="home-scroll.js"></script>
 <script src="dufi-signup.js"></script>

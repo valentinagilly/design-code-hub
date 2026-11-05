@@ -139,25 +139,6 @@ function updateFooterStack() {
     }
 }
 
-// Mobile menu: full-screen black overlay
-const nav = document.querySelector(".nav");
-const navMenu = document.querySelector(".nav-menu");
-
-if (navMenu) {
-    const setMenu = (open) => {
-        nav.classList.toggle("is-open", open);
-        navMenu.textContent = open ? "close" : "menu";
-        navMenu.setAttribute("aria-expanded", open);
-        document.body.style.overflow = open ? "hidden" : "";
-    };
-
-    navMenu.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-
-    nav.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => setMenu(false));
-    });
-}
-
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", (event) => {
         const targetId = link.getAttribute("href");

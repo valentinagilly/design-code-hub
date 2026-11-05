@@ -218,6 +218,7 @@ body {
     padding: 24px;
     overflow: hidden;
     background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .footer-links {
@@ -354,7 +355,7 @@ body {
         height: calc(42px + env(safe-area-inset-top));
         padding: env(safe-area-inset-top) 16px 0;
     }
-    
+
     .nav-logo,
     .nav-menu {
         position: relative;
