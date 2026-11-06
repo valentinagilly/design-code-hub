@@ -141,7 +141,7 @@ if (isMobile.matches) {
 
         footerLoop = setInterval(() => {
             footerImageIndex = (footerImageIndex + 1) % footerImages.length;
-        }, 250);
+        }, 160);
     };
 
     const stopFooterLoop = () => {
