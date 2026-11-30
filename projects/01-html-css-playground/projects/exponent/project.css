@@ -334,6 +334,14 @@ body {
     display: block;
 }
 
+.exponent-verification-viewer {
+    display: block;
+    align-self: center;
+    width: min(1200px, 100%);
+    aspect-ratio: 1512 / 982;
+    margin: 0 auto;
+}
+
 .nav-menu {
     display: none;
 }
