@@ -141,21 +141,10 @@ function updateFooterStack() {
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", (event) => {
-        const targetId = link.getAttribute("href");
-        const target = document.querySelector(targetId);
-
-        if (!target) return;
-
         event.preventDefault();
-
-        const targetY =
-            target.getBoundingClientRect().top +
-            currentScroll;
-
-        window.scrollTo({
-            top: targetY,
-            behavior: "smooth"
-        });
+        const target = document.getElementById(link.getAttribute("href").slice(1));
+        const top = target ? target.getBoundingClientRect().top + currentScroll : 0;
+        window.scrollTo({ top, behavior: "smooth" });
     });
 });
 
@@ -268,4 +257,15 @@ if (window.matchMedia("(max-width: 767px)").matches) {
         video.playsInline = true;
         videoObserver.observe(video);
     });
+}
+
+if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname + location.search);
+    if (target) {
+        setPageHeight();
+        const top = target.getBoundingClientRect().top - homeContainer.getBoundingClientRect().top;
+        window.scrollTo({ top, behavior: "instant" });
+        currentScroll = window.scrollY; // land directly, no glide
+    }
 }

@@ -1176,3 +1176,23 @@ padding: 24px 20px;
     }
 
 }
+
+/* Mobile menu: smoother open/close */
+@media (max-width: 767px) {
+    /* Fade the logo and "menu/close" together with the black background */
+    .nav-menu {
+        transition: color 180ms ease;
+    }
+
+    .nav-logo img {
+        transition: filter 180ms ease;
+    }
+
+    /* Prepare the overlay ahead of time so the first tap isn't slow,
+       and stop the page underneath from scrolling while the menu is open */
+    .nav-links {
+        will-change: opacity;
+        touch-action: none;
+        overscroll-behavior: contain;
+    }
+}
